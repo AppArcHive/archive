@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcHive · You're confirmed</title>
+<meta name="description" content="Your email is confirmed. You'll be among the first to hear when ArcHive is ready.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#062440">
+<link rel="icon" type="image/svg+xml" href="assets/archive-mark.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  @font-face { font-family: "Newsreader"; src: url("fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --ink: #0A2A44; --ink-soft: #35566F; --accent: #007AB0; --gold-deep: #765A10; --paper: #F6FAFC; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; min-height: 100%; display: grid; place-items: center; padding: 2rem 16px;
+    background: radial-gradient(120% 80% at 50% 0%, #FFFFFF 0%, var(--paper) 55%, #E6F0F6 100%);
+    color: var(--ink); font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 1rem; line-height: 1.55; text-align: center; }
+  main { max-width: 30rem; }
+  .mark { width: 72px; height: 72px; display: block; margin: 0 auto 1.25rem; }
+  .eyebrow { margin: 0 0 0.6rem; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); font-weight: 500; }
+  h1 { margin: 0 0 0.9rem; font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.02em; }
+  p.lead { margin: 0 0 1.75rem; color: var(--ink-soft); font-size: 1.05rem; text-wrap: balance; }
+  a.back { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.92rem; letter-spacing: 0.01em; transition: background 160ms ease; }
+  a.back:hover { background: #0B4F78; }
+  a.back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .legal { margin: 2.5rem 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+  .legal a { color: var(--ink-soft); text-underline-offset: 0.18em; }
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="assets/archive-mark.svg" alt="" width="72" height="72">
+  <p class="eyebrow">Email confirmed</p>
+  <h1>You're on the waitlist.</h1>
+  <p class="lead">Thanks for confirming. You'll be among the first to hear when ArcHive is ready.</p>
+  <a class="back" href="/">Back to ArcHive</a>
+  <p class="legal">&copy; 2026 Arc Hive App LLC &middot; <a href="/privacy.html">Privacy</a></p>
+</main>
+</body>
+</html>
