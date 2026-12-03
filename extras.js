@@ -160,7 +160,7 @@
     ref = store('archive-ref') || '';
     if (!OK.test(ref)) ref = '';
     function sync(f) {
-      var em = $('input[type=email]', f), code = codeOf(em && em.value), rc = $('[data-wl-code]', f), rr = $('[data-wl-ref]', f);
+      var em = $('input[type=email]', f), code = codeOf((em && em.value) || f.getAttribute('data-wl-email')), rc = $('[data-wl-code]', f), rr = $('[data-wl-ref]', f);
       if (rc) rc.value = code;
       if (rr) rr.value = ref && ref !== code ? ref : '';
       return code;

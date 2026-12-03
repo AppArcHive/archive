@@ -591,3 +591,6 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
   :is(.world-reduced, .world-still) .finale__mark { display: none; }
 }
 .faq__list details p a { color: var(--sc-ink); text-underline-offset: 0.2em; }
+
+/* Dec 3: no dark box behind "Keep a post" on hover, to match "Reset kept posts". */
+.map .map__keepbtn:hover, .map .map__keepbtn:disabled:hover { background: transparent; }

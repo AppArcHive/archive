@@ -5824,14 +5824,14 @@ void main() {
       addEventListener('load', o), document.fonts && document.fonts.ready && document.fonts.ready.then(o);
     }
   }
-  // Netlify removes data-netlify from the form when it deploys, so the finale form is found by its email field.
+  // The finale form holds the Brevo settings; it is found by its email field.
   function ahMainForm() {
     let e = document.getElementById('wl-email');
-    return e && e.form || document.querySelector('form.waitlist[data-netlify]');
+    return e && e.form || document.querySelector('form.waitlist[data-endpoint]');
   }
   function d0() {
     // Every sign-up form on the page (the first screen and the finale) uses the
-    // finale form's Netlify and Brevo settings. Nothing is remembered on the device:
+    // finale form's Brevo settings. Nothing is remembered on the device:
     // each sign-up goes to Brevo, which keeps one contact per email.
     let all = [...document.querySelectorAll('form.waitlist')];
     if (!all.length)
@@ -5852,7 +5852,7 @@ void main() {
         }, r = () => {
           i.classList.add('is-done'), i.classList.remove('is-error'), e.disabled = !0, e.textContent = 'Signed up', n.textContent = cf() ? 'Almost done. Check your inbox, or your spam or junk folder, and tap the link to confirm your email.' : role() === 'creator' ? 'You\'re on the list as a creator. We\'ll be in touch with ArcHive updates.' : 'You\'re on the list. We\'ll be in touch with ArcHive updates.';
         }, op = () => {
-          i.classList.remove('is-done'), e.disabled = !1, e.textContent = bt, n.textContent = s;
+          i.removeAttribute('data-wl-email'), i.classList.remove('is-done'), e.disabled = !1, e.textContent = bt, n.textContent = s;
         }, sy = () => {
           // Typing a new email after a sign-up turns the button back on.
           i.classList.contains('is-done') && t.value.trim() && op();
@@ -5882,12 +5882,8 @@ void main() {
         e.disabled = !0, i.setAttribute('aria-busy', 'true'), n.textContent = 'Saving your email...';
         let l = !1;
         try {
-          let c = (P.dataset.endpoint || '').trim(), q = [], fd = new FormData(i);
-          fd.set('form-name', 'waitlist'), q.push(fetch('/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(fd).toString()
-          }).then(h => h.ok && !!(h.headers.get('x-nf-request-id') || /netlify/i.test(h.headers.get('server') || ''))).catch(() => !1));
+          // Sign-ups go to Brevo only (the site no longer runs on Netlify, so there is no Netlify copy).
+          let c = (P.dataset.endpoint || '').trim(), q = [];
           if (/^https:\/\//i.test(c)) {
             let m = new FormData();
             m.append((P.dataset.emailField || 'email').trim(), t.value.trim()), new URLSearchParams(P.dataset.extra || '').forEach((v, k) => m.append(k, v)), q.push(fetch(c, {
@@ -5900,10 +5896,12 @@ void main() {
         } catch {
           l = !1;
         }
-        if (i.removeAttribute('aria-busy'), l)
-          r(), t.value = '', ui.forEach(u => u.i !== i && u.sync());
-        else
-          e.disabled = !1, i.classList.add('is-error'), n.textContent = 'Sign-ups aren\'t open on this preview yet. Please check back soon.';
+        if (i.removeAttribute('aria-busy'), l) {
+          // The box empties after a sign-up; the share link still needs the email, so the form keeps it on the page (not on the device).
+          let v = t.value.trim();
+          ui.forEach(u => u.i.setAttribute('data-wl-email', v)), r(), t.value = '', ui.forEach(u => u.i !== i && u.sync());
+        } else
+          e.disabled = !1, i.classList.add('is-error'), n.textContent = 'That didn\'t go through. Please check your connection and try again.';
       });
     });
   }

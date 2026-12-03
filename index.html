@@ -111,7 +111,6 @@
       <h1 class="display display--hero">The posts you love, <em>kept.</em></h1>
       <p class="lede">Save posts from TikTok, Instagram, X and anywhere else. ArcHive&rsquo;s AI sorts them for you, and finds any one again when you describe it.</p>
       <form class="waitlist waitlist--hero" name="waitlist-top" method="POST" action="/">
-        <input type="hidden" name="form-name" value="waitlist">
         <input type="hidden" name="ref" value="" data-wl-ref>
         <input type="hidden" name="code" value="" data-wl-code>
         <p class="waitlist__trap" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
@@ -189,10 +188,9 @@
       <p class="finale__line">The posts you love, kept.</p>
       <p class="eyebrow finale__soon">Coming soon</p>
       <!-- Welcome email: data-endpoint is the Brevo sign-up form address (form "ArcHive waitlist"), which sends the confirm-your-email welcome.
-           Every sign-up still goes to Netlify Forms too, as a backup list. Leave data-endpoint empty to use Netlify Forms only.
+           Sign-ups go to Brevo only; the site is hosted on GitHub Pages, which can't receive form posts.
            The email box on the first screen uses this same setting, so it only needs pasting here. -->
-      <form class="waitlist" name="waitlist" method="POST" action="/" data-netlify="true" netlify-honeypot="company" data-endpoint="https://4eccdf11.sibforms.com/serve/MUIFABgtrhv4PyYBqixjuEWAHwJDlwoiEwo5dTCfIVBWNh-FwkMTaXhGYpvTClFLoVY6J0y7JE2Mfp2Dmv3_91R7RsL-nqskucXpN_48Mnbiiiyh-_cst9d5vg_CViZhuHJttlyGCGQUoSxr0dkSaz4mHajLXdWRBSeJxNbJILs0AIz33_GdxlaT_0dXiG8glxi2axwPoKLnd360rA==" data-email-field="EMAIL" data-extra="email_address_check=&amp;locale=en">
-        <input type="hidden" name="form-name" value="waitlist">
+      <form class="waitlist" name="waitlist" method="POST" action="/" data-endpoint="https://4eccdf11.sibforms.com/serve/MUIFABgtrhv4PyYBqixjuEWAHwJDlwoiEwo5dTCfIVBWNh-FwkMTaXhGYpvTClFLoVY6J0y7JE2Mfp2Dmv3_91R7RsL-nqskucXpN_48Mnbiiiyh-_cst9d5vg_CViZhuHJttlyGCGQUoSxr0dkSaz4mHajLXdWRBSeJxNbJILs0AIz33_GdxlaT_0dXiG8glxi2axwPoKLnd360rA==" data-email-field="EMAIL" data-extra="email_address_check=&amp;locale=en">
         <input type="hidden" name="ref" value="" data-wl-ref>
         <input type="hidden" name="code" value="" data-wl-code>
         <p class="waitlist__trap" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
