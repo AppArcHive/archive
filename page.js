@@ -5837,6 +5837,42 @@ void main() {
     if (!all.length)
       return;
     let P = ahMainForm() || all[0], cf = () => /^https:\/\//i.test((P.dataset.endpoint || '').trim()), ui = [];
+    // "How did you hear about ArcHive?" pop-up, asked right after "Get early access".
+    // It answers with the pick, "Other: <where>", or '' for Skip, the close button,
+    // Escape or a tap outside it.
+    let H = document.querySelector('dialog[data-heard-dialog]'), hRes = null, hAsk = null;
+    if (H && (P.dataset.heardField || '').trim()) {
+      let ho = H.querySelector('[data-heard-opts]'), hw = H.querySelector('[data-heard-where]'), hi = hw && hw.querySelector('input'), root = document.documentElement, hFin = v => {
+          let r = hRes;
+          hRes = null;
+          H.open && (typeof H.close == 'function' ? H.close() : (H.removeAttribute('open'), root.classList.remove('sheet-open')));
+          r && r(v);
+        }, hView = w => {
+          ho.hidden = w, hw && (hw.hidden = !w);
+        };
+      H.querySelectorAll('[data-heard-pick]').forEach(b => b.addEventListener('click', () => {
+        let v = b.dataset.heardPick;
+        if (v === 'Other' && hw && hi)
+          return hi.value = '', hView(!0), hi.focus();
+        hFin(v);
+      }));
+      hw && hw.addEventListener('submit', a => {
+        a.preventDefault();
+        let o = hi.value.trim().replace(/\s+/g, ' ').slice(0, 60);
+        hFin(o ? 'Other: ' + o : 'Other');
+      });
+      H.querySelectorAll('[data-heard-back]').forEach(b => b.addEventListener('click', () => {
+        hView(!1);
+        let f = H.querySelector('[data-heard-pick]');
+        f && f.focus();
+      }));
+      H.querySelectorAll('[data-heard-skip]').forEach(b => b.addEventListener('click', () => hFin('')));
+      // Escape, the close button and a tap outside all close the dialog: that counts as Skip.
+      H.addEventListener('close', () => hFin(''));
+      hAsk = () => new Promise(r => {
+        hRes = r, hView(!1), root.classList.add('sheet-open'), typeof H.showModal == 'function' ? H.open || H.showModal() : H.setAttribute('open', '');
+      });
+    }
     try {
       // Clear what earlier versions of the site stored on this device.
       localStorage.removeItem('archive-waitlist'), localStorage.removeItem('archive-waitlist-emails');
@@ -5883,16 +5919,40 @@ void main() {
         let l = !1;
         try {
           // Sign-ups go to Brevo only (the site no longer runs on Netlify, so there is no Netlify copy).
-          let c = (P.dataset.endpoint || '').trim(), q = [];
+          // Each sign-up is sent once: a second send for the same email would mean a second confirm email.
+          let c = (P.dataset.endpoint || '').trim(), em = t.value.trim(), sent = null, body = hv => {
+              let m = new FormData();
+              return m.append((P.dataset.emailField || 'email').trim(), em), new URLSearchParams(P.dataset.extra || '').forEach((v, k) => m.append(k, v)), hv && m.append((P.dataset.heardField || 'HEARD_FROM').trim(), hv), m;
+            };
           if (/^https:\/\//i.test(c)) {
-            let m = new FormData();
-            m.append((P.dataset.emailField || 'email').trim(), t.value.trim()), new URLSearchParams(P.dataset.extra || '').forEach((v, k) => m.append(k, v)), q.push(fetch(c, {
+            let hv = '';
+            if (hAsk) {
+              // Hold the email while the question is open. Leaving the page meanwhile still sends the sign-up, without an answer.
+              let lv = a => {
+                if (sent || a.type !== 'pagehide' && document.visibilityState !== 'hidden')
+                  return;
+                let b = body('');
+                sent = navigator.sendBeacon && navigator.sendBeacon(c, b) ? Promise.resolve(!0) : fetch(c, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  keepalive: !0,
+                  body: b
+                }).then(() => !0).catch(() => !1);
+              };
+              document.addEventListener('visibilitychange', lv), addEventListener('pagehide', lv);
+              try {
+                hv = await hAsk();
+              } finally {
+                document.removeEventListener('visibilitychange', lv), removeEventListener('pagehide', lv);
+              }
+            }
+            sent = sent || fetch(c, {
               method: 'POST',
               mode: 'no-cors',
-              body: m
-            }).then(() => !0).catch(() => !1));
+              body: body(hv)
+            }).then(() => !0).catch(() => !1);
+            l = await sent;
           }
-          l = (await Promise.all(q)).some(Boolean);
         } catch {
           l = !1;
         }

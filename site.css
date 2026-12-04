@@ -594,3 +594,26 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 
 /* Dec 3: no dark box behind "Keep a post" on hover, to match "Reset kept posts". */
 .map .map__keepbtn:hover, .map .map__keepbtn:disabled:hover { background: transparent; }
+
+/* ------------------------------------------------ Dec 4: "How did you hear about ArcHive?" pop-up after "Get early access" */
+.sheet.heard { width: min(26rem, calc(100vw - 2rem)); padding: clamp(1.75rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2rem) 1.25rem; text-align: center; }
+.heard .eyebrow { margin-top: 0.35rem; }
+.heard__title { margin: var(--sc-2) 0 0; font-family: var(--sc-font-display); font-weight: 500; font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--sc-ink); text-wrap: balance; }
+.heard__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: var(--sc-5); }
+.heard__opts[hidden], .heard__where[hidden] { display: none; }
+.heard__opt { appearance: none; cursor: pointer; min-height: 3rem; padding: 0 1rem; border-radius: 999px; font: inherit; font-size: var(--sc-t-base); font-weight: 500; color: var(--sc-ink); background: #fff; border: 1px solid color-mix(in oklab, var(--sc-ink) 16%, transparent); box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.06); transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease); }
+.heard__opt--wide { grid-column: 1 / -1; }
+@media (hover: hover) and (pointer: fine) { .heard__opt:hover { border-color: var(--sc-ink); } }
+.heard__opt:active { transform: scale(0.97); background: var(--sc-ink); color: #fff; }
+.heard__opt:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+.heard__where { display: grid; justify-items: center; gap: var(--sc-2); margin-top: var(--sc-5); }
+.heard__label { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+.heard__row { width: 100%; background: #fff; }
+.heard__row input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: max(16px, var(--sc-t-base)); color: var(--sc-ink); padding: 0.55rem 0; }
+.heard__row input::placeholder { color: color-mix(in oklab, var(--sc-ink-soft) 85%, transparent); }
+.heard__back, .heard__skip { appearance: none; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); text-underline-offset: 0.2em; padding: 0.55rem 1rem; }
+.heard__back:focus-visible, .heard__skip:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; border-radius: 6px; }
+.heard__skip { margin-top: var(--sc-3); }
+.heard__note { margin: 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
+/* phones: sit near the top, so the keyboard never covers the "Where?" box */
+@media (max-width: 760px) { .sheet.heard { width: calc(100vw - 1.5rem); margin-top: max(9dvh, 0.75rem); padding: 1.6rem 1.1rem 1rem; } }

@@ -189,8 +189,10 @@
       <p class="eyebrow finale__soon">Coming soon</p>
       <!-- Welcome email: data-endpoint is the Brevo sign-up form address (form "ArcHive waitlist"), which sends the confirm-your-email welcome.
            Sign-ups go to Brevo only; the site is hosted on GitHub Pages, which can't receive form posts.
-           The email box on the first screen uses this same setting, so it only needs pasting here. -->
-      <form class="waitlist" name="waitlist" method="POST" action="/" data-endpoint="https://4eccdf11.sibforms.com/serve/MUIFABgtrhv4PyYBqixjuEWAHwJDlwoiEwo5dTCfIVBWNh-FwkMTaXhGYpvTClFLoVY6J0y7JE2Mfp2Dmv3_91R7RsL-nqskucXpN_48Mnbiiiyh-_cst9d5vg_CViZhuHJttlyGCGQUoSxr0dkSaz4mHajLXdWRBSeJxNbJILs0AIz33_GdxlaT_0dXiG8glxi2axwPoKLnd360rA==" data-email-field="EMAIL" data-extra="email_address_check=&amp;locale=en">
+           The email box on the first screen uses this same setting, so it only needs pasting here.
+           data-heard-field is the Brevo contact attribute that stores the "How did you hear about ArcHive?" answer from the pop-up;
+           the same attribute has to be on the Brevo form, or Brevo drops the answer. -->
+      <form class="waitlist" name="waitlist" method="POST" action="/" data-endpoint="https://4eccdf11.sibforms.com/serve/MUIFABgtrhv4PyYBqixjuEWAHwJDlwoiEwo5dTCfIVBWNh-FwkMTaXhGYpvTClFLoVY6J0y7JE2Mfp2Dmv3_91R7RsL-nqskucXpN_48Mnbiiiyh-_cst9d5vg_CViZhuHJttlyGCGQUoSxr0dkSaz4mHajLXdWRBSeJxNbJILs0AIz33_GdxlaT_0dXiG8glxi2axwPoKLnd360rA==" data-email-field="EMAIL" data-heard-field="HEARD_FROM" data-extra="email_address_check=&amp;locale=en">
         <input type="hidden" name="ref" value="" data-wl-ref>
         <input type="hidden" name="code" value="" data-wl-code>
         <p class="waitlist__trap" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
@@ -299,6 +301,32 @@
     <details><summary>What&rsquo;s in it for creators?</summary><p>A safe place to keep and show your work, even if an account gets hacked, locked or lost. ArcHive is also building a way to mark your posts as yours, so a repost can be traced back to you. Earning from the views those reposts bring in is a goal for later on.</p></details>
   </div>
   <button type="button" class="waitlist__btn faq__cta" data-howto-join>Get early access</button>
+</dialog>
+
+<!-- Dec 4: asked right after someone taps "Get early access". The email waits until they answer, skip or close this,
+     then goes to Brevo once, with the answer in the contact attribute named by data-heard-field on the finale form.
+     Leaving the page while it's open still sends the sign-up, without an answer. -->
+<dialog class="sheet heard" id="heard" aria-labelledby="heard-title" data-heard-dialog>
+  <button type="button" class="sheet__close" data-sheet-close aria-label="Skip this question">&times;</button>
+  <p class="eyebrow">One last thing</p>
+  <h2 id="heard-title" class="heard__title">How did you hear about ArcHive?</h2>
+  <div class="heard__opts" data-heard-opts>
+    <button type="button" class="heard__opt" data-heard-pick="Instagram">Instagram</button>
+    <button type="button" class="heard__opt" data-heard-pick="TikTok">TikTok</button>
+    <button type="button" class="heard__opt" data-heard-pick="X">X</button>
+    <button type="button" class="heard__opt" data-heard-pick="A friend">A friend</button>
+    <button type="button" class="heard__opt heard__opt--wide" data-heard-pick="Other">Somewhere else</button>
+  </div>
+  <form class="heard__where" data-heard-where hidden>
+    <label class="heard__label" for="heard-where">Where did you hear about it?</label>
+    <div class="waitlist__row heard__row">
+      <input id="heard-where" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="A podcast, a newsletter&hellip;">
+      <button type="submit" class="waitlist__btn">Done</button>
+    </div>
+    <button type="button" class="heard__back" data-heard-back>Back</button>
+  </form>
+  <button type="button" class="heard__skip" data-heard-skip>Skip</button>
+  <p class="heard__note">Your sign-up goes through either way.</p>
 </dialog>
 
 
