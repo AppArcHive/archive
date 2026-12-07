@@ -5920,9 +5920,19 @@ void main() {
         try {
           // Sign-ups go to Brevo only (the site no longer runs on Netlify, so there is no Netlify copy).
           // Each sign-up is sent once: a second send for the same email would mean a second confirm email.
-          let c = (P.dataset.endpoint || '').trim(), em = t.value.trim(), sent = null, body = hv => {
+          // Dec 7: the creator choice and the share codes go to Brevo too, each in the contact attribute named on the finale form
+          // (data-role-field, data-code-field, data-ref-field). A value is only sent when there is one, so a later sign-up
+          // from the first screen (which has no creator choice) never blanks what Brevo already holds.
+          let c = (P.dataset.endpoint || '').trim(), em = t.value.trim(), sent = null, val = q => {
+              let x = i.querySelector(q);
+              return x && x.value ? String(x.value).trim() : '';
+            }, ex = [
+              [P.dataset.roleField, role()],
+              [P.dataset.codeField, val('[data-wl-code]')],
+              [P.dataset.refField, val('[data-wl-ref]')]
+            ].filter(p => (p[0] || '').trim() && p[1]), body = hv => {
               let m = new FormData();
-              return m.append((P.dataset.emailField || 'email').trim(), em), new URLSearchParams(P.dataset.extra || '').forEach((v, k) => m.append(k, v)), hv && m.append((P.dataset.heardField || 'HEARD_FROM').trim(), hv), m;
+              return m.append((P.dataset.emailField || 'email').trim(), em), new URLSearchParams(P.dataset.extra || '').forEach((v, k) => m.append(k, v)), ex.forEach(p => m.append(p[0].trim(), p[1])), hv && m.append((P.dataset.heardField || 'HEARD_FROM').trim(), hv), m;
             };
           if (/^https:\/\//i.test(c)) {
             let hv = '';
