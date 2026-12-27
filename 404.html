@@ -12,6 +12,8 @@
 <style>
   @font-face { font-family: "Newsreader"; src: url("/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
   @font-face { font-family: "Geist"; src: url("/fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "ArcHive Comb"; src: url("/fonts/archive-comb-light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+  @font-face { font-family: "ArcHive Comb"; src: url("/fonts/archive-comb-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   :root { --ink: #0A2A44; --ink-soft: #35566F; --accent: #007AB0; --gold-deep: #765A10; --paper: #F6FAFC; }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -21,7 +23,7 @@
   main { max-width: 30rem; }
   .mark { width: 72px; height: 72px; display: block; margin: 0 auto 1.25rem; }
   .eyebrow { margin: 0 0 0.6rem; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); font-weight: 500; }
-  h1 { margin: 0 0 0.9rem; font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.02em; }
+  h1 { margin: 0 0 0.9rem; font-family: "ArcHive Comb", system-ui, -apple-system, sans-serif; font-weight: 300; font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.02em; }
   p.lead { margin: 0 0 1.75rem; color: var(--ink-soft); font-size: 1.05rem; text-wrap: balance; }
   a.back { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.4rem; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; font-size: 0.92rem; letter-spacing: 0.01em; transition: background 160ms ease; }
   a.back:hover { background: #0B4F78; }
