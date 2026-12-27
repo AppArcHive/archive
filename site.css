@@ -50,7 +50,9 @@ body { margin: 0; font-family: var(--sc-font-text); font-size: var(--sc-t-base);
 .brand__mark--rev { display: none; }
 .wordmark { font-family: var(--sc-font-display); font-size: 1.45rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1; font-variation-settings: "opsz" 24; }
 /* Dec 27: the name is drawn in ArcHive Comb (SVG), with a gold honey cell on the i. */
-.wordmark__svg { display: inline-block; height: 0.68em; width: auto; vertical-align: baseline; overflow: visible; }
+.wordmark { display: inline-flex; align-items: center; height: 1em; }
+.wordmark__svg { display: block; height: 0.68em; width: auto; overflow: visible; }
+.finale__word .wordmark__svg { display: inline-block; vertical-align: baseline; }
 .wordmark__dot { fill: #B8902E; }
 .is-dark .brand { color: var(--on-dark); }
 .is-dark .brand__mark--color { display: none; }
